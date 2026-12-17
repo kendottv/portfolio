@@ -209,14 +209,30 @@ function updateScrollAnimations() {
   if (reduced) return
   const sections = document.querySelectorAll('.section')
   const vh = window.innerHeight
+  const scrollY = window.scrollY
   sections.forEach(sec => {
-    const rect = sec.getBoundingClientRect()
-    const center = rect.top + rect.height / 2
+    const layoutTop = getLayoutTop(sec)
+    const layoutBottom = layoutTop + sec.offsetHeight
+    if (layoutBottom <= scrollY + 2) {
+      sec.style.opacity = '0'
+      sec.style.visibility = 'hidden'
+      sec.style.transform = 'none'
+      return
+    }
+    if (layoutTop >= scrollY + vh - 2) {
+      sec.style.opacity = '0'
+      sec.style.visibility = 'hidden'
+      sec.style.transform = 'none'
+      return
+    }
+    sec.style.visibility = 'visible'
+    const center = layoutTop + sec.offsetHeight / 2 - scrollY
     const dist = Math.abs(center - vh / 2)
     const maxDist = vh * 0.8
     const p = Math.max(0, Math.min(1, 1 - dist / maxDist))
     sec.style.opacity = String(0.25 + 0.75 * p)
-    sec.style.transform = `translateY(${(1 - p) * 48}px) scale(${0.94 + 0.06 * p})`
+    // 離開時往上移，避免底部因正向 translateY 露出到下一段
+    sec.style.transform = `translateY(${(p - 1) * 32}px) scale(${0.94 + 0.06 * p})`
   })
 }
 
@@ -292,6 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.section').forEach(s => {
       s.style.opacity = '1'
       s.style.transform = 'none'
+      s.style.visibility = 'visible'
     })
   }
 })

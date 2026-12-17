@@ -17,6 +17,7 @@ html {
   .section {
     transform: none !important;
     opacity: 1 !important;
+    visibility: visible !important;
   }
 }
 body {
@@ -53,6 +54,8 @@ nav a, #lang-toggle {
   justify-content: center;
   padding: 4rem 2rem 2rem;
   will-change: transform, opacity;
+  transform-origin: center top;
+  overflow: hidden;
 }
 #hero {
   background: #f5f5f5;
@@ -120,6 +123,27 @@ nav a, #lang-toggle {
   margin-bottom: 0.75rem;
   overflow-wrap: anywhere;
 }
+#gccce {
+  padding-top: 3.2rem;
+  padding-bottom: 1.6rem;
+  justify-content: flex-start;
+}
+#gccce h2 {
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  line-height: 1.25;
+  margin-bottom: 0.55rem;
+}
+#gccce p {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin-bottom: 0.45rem;
+}
+#gccce .section-label {
+  margin-bottom: 0.25rem;
+}
+#gccce .placeholder {
+  margin-bottom: 0.45rem;
+}
 .placeholder {
   background: #eee;
   border: 1px dashed #999;
@@ -156,5 +180,18 @@ a.external {
   }
   .hero-title {
     font-size: 22vw;
+  }
+  #gccce {
+    padding-top: 2.8rem;
+    padding-bottom: 1.2rem;
+  }
+  #gccce h2 {
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+  #gccce p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-bottom: 0.35rem;
   }
 }
