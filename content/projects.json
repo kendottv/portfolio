@@ -1,0 +1,50 @@
+{
+  "projects": [
+    {
+      "id": "starklab",
+      "links": ["https://edu.starklab.tw"],
+      "zh": {
+        "title": "StarkLab「AI 學習平台」",
+        "description": "線上考試系統，網址 edu.starklab.tw。具備 AI 使用記錄、批改與分析、四種題型、自動計時、防作弊、課程與助教權限管理。砍豆負責 AI API 串接以外的全部功能。自大二開始開發，已運行一年以上。"
+      },
+      "en": {
+        "title": "StarkLab AI Learning Platform",
+        "description": "Online exam system at edu.starklab.tw. Features AI usage logs, grading and analysis, four question types, automatic timing, anti-cheating measures, and course/TA permission management. Kendo implemented all functions except the AI API integration. Started in sophomore year and has been running for over a year."
+      }
+    },
+    {
+      "id": "trade",
+      "links": ["https://github.com/kendottv/trade"],
+      "zh": {
+        "title": "交易工具（trade-coach／snr_backtest）",
+        "description": "trade 是台股 NN 選股、紙上帳戶與看盤面板。trade-coach 是用對話記錄買賣並檢討策略的個人交易教練。只做模擬，不下真實單。"
+      },
+      "en": {
+        "title": "Trading Tools (trade-coach / snr_backtest)",
+        "description": "trade is a Taiwan stock NN stock selection, paper account and market dashboard. trade-coach is a personal trading coach that records trades via conversation and reviews strategies. Simulation only, no real orders."
+      }
+    },
+    {
+      "id": "gccce",
+      "links": [],
+      "zh": {
+        "title": "自陳依賴上升但未能預測無 AI 輔助之表現：允許使用生成式 AI 之大學課程中學生的依賴與信任",
+        "authors": "Shao-Hsuan Lin（第一作者）、Pei-Yun Yu、Chia-Hao Chiu",
+        "conference": "GCCCE 2027（Global Chinese Conference on Computers in Education）",
+        "track": "C6 Artificial Intelligence in Education Applications and Practices, Intelligent Learning Environments",
+        "status": "投稿中",
+        "abstract": "【待補：摘要】",
+        "publicLink": "【待補：公開連結】"
+      },
+      "en": {
+        "title": "Rising Self-Reported Reliance but No Prediction of Independent Performance: University Students' Reliance on and Trust in Generative AI in a Course Permitting Its Use",
+        "authors": "Shao-Hsuan Lin (First author), Pei-Yun Yu, Chia-Hao Chiu",
+        "conference": "GCCCE 2027 (Global Chinese Conference on Computers in Education)",
+        "track": "C6 Artificial Intelligence in Education Applications and Practices, Intelligent Learning Environments",
+        "status": "Submitted",
+        "abstract": "[TODO: abstract]",
+        "publicLink": "[TODO: public link]"
+      }
+    }
+  ]
+}
