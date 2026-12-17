@@ -45,25 +45,25 @@ try {
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const svgFallback = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#222" stroke-width="1.2">
+const svgFallback = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#FFFFFF" stroke-width="1.2">
   <line x1="100" y1="18" x2="162" y2="58" />
   <line x1="162" y1="58" x2="148" y2="138" />
   <line x1="148" y1="138" x2="100" y2="182" />
   <line x1="100" y1="182" x2="52" y2="138" />
   <line x1="52" y1="138" x2="38" y2="58" />
   <line x1="38" y1="58" x2="100" y2="18" />
-  <line x1="100" y1="18" x2="100" y2="72" />
+  <line x1="100" y1="18" x2="100" y2="72" stroke="#C6FF00" />
   <line x1="162" y1="58" x2="128" y2="92" />
   <line x1="148" y1="138" x2="128" y2="128" />
   <line x1="52" y1="138" x2="72" y2="128" />
   <line x1="38" y1="58" x2="72" y2="92" />
-  <line x1="100" y1="72" x2="128" y2="92" />
+  <line x1="100" y1="72" x2="128" y2="92" stroke="rgba(255,255,255,0.55)" />
   <line x1="128" y1="92" x2="128" y2="128" />
   <line x1="128" y1="128" x2="100" y2="148" />
   <line x1="100" y1="148" x2="72" y2="128" />
   <line x1="72" y1="128" x2="72" y2="92" />
   <line x1="72" y1="92" x2="100" y2="72" />
-  <line x1="100" y1="72" x2="128" y2="128" />
+  <line x1="100" y1="72" x2="128" y2="128" stroke="#C6FF00" />
   <line x1="128" y1="92" x2="72" y2="128" />
   <line x1="72" y1="92" x2="128" y2="128" />
   <line x1="100" y1="148" x2="100" y2="182" />
@@ -100,7 +100,10 @@ function setLang(lang) {
   const toggle = document.getElementById('lang-toggle')
   if (toggle) toggle.textContent = ui[lang].lang
   renderProjects()
-  if (!reduced) requestAnimationFrame(updateScrollAnimations)
+  requestAnimationFrame(() => {
+    updateNavActive()
+    if (!reduced) updateScrollAnimations()
+  })
 }
 
 function renderProjects() {
@@ -122,7 +125,7 @@ function renderProjects() {
       html += `<p><strong>${u.authors}</strong> ${t.authors}</p>`
       html += `<p><strong>${u.conference}</strong> ${t.conference}</p>`
       html += `<p><strong>${u.track}</strong> ${t.track}</p>`
-      html += `<p><strong>${u.status}</strong> ${t.status}</p>`
+      html += `<p><strong>${u.status}</strong> <span class="status">${t.status}</span></p>`
       html += `<p><strong>${u.abstract}</strong></p>`
       html += isPlaceholder(t.abstract)
         ? `<p class="placeholder">${t.abstract}</p>`
@@ -168,10 +171,38 @@ function initVisual() {
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
     camera.position.z = 3.6
+
     const geo = new THREE.IcosahedronGeometry(1.15, 0)
-    const mat = new THREE.MeshBasicMaterial({ color: 0x222222, wireframe: true })
-    const mesh = new THREE.Mesh(geo, mat)
-    scene.add(mesh)
+    const edges = new THREE.EdgesGeometry(geo)
+    const pos = edges.attributes.position
+    const whitePositions = []
+    const limePositions = []
+    const limeEdgeSet = new Set([2, 9, 17])
+
+    for (let i = 0; i < pos.count; i += 2) {
+      const edgeIdx = i / 2
+      const target = limeEdgeSet.has(edgeIdx) ? limePositions : whitePositions
+      target.push(
+        pos.getX(i), pos.getY(i), pos.getZ(i),
+        pos.getX(i + 1), pos.getY(i + 1), pos.getZ(i + 1)
+      )
+    }
+
+    const whiteGeo = new THREE.BufferGeometry()
+    whiteGeo.setAttribute('position', new THREE.Float32BufferAttribute(whitePositions, 3))
+    const whiteMat = new THREE.LineBasicMaterial({ color: 0xffffff })
+    const whiteLines = new THREE.LineSegments(whiteGeo, whiteMat)
+
+    const limeGeo = new THREE.BufferGeometry()
+    limeGeo.setAttribute('position', new THREE.Float32BufferAttribute(limePositions, 3))
+    const limeMat = new THREE.LineBasicMaterial({ color: 0xC6FF00 })
+    const limeLines = new THREE.LineSegments(limeGeo, limeMat)
+
+    const group = new THREE.Group()
+    group.add(whiteLines)
+    group.add(limeLines)
+    scene.add(group)
+
     const isMobile = window.innerWidth < 768
     renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 2))
     function resize() {
@@ -186,8 +217,8 @@ function initVisual() {
     function animate() {
       animId = requestAnimationFrame(animate)
       if (document.hidden || !heroVisible) return
-      mesh.rotation.y += 0.004
-      mesh.rotation.x += 0.0015
+      group.rotation.y += 0.004
+      group.rotation.x += 0.0015
       renderer.render(scene, camera)
     }
     animate()
@@ -205,43 +236,82 @@ function initVisual() {
   }
 }
 
+function updateNavActive() {
+  const scrollMid = window.scrollY + window.innerHeight * 0.35
+  let currentId = 'hero'
+  document.querySelectorAll('.section').forEach(sec => {
+    const top = getLayoutTop(sec)
+    if (top <= scrollMid) currentId = sec.id
+  })
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.remove('active')
+    const href = a.getAttribute('href').slice(1)
+    if (href === currentId || (href === 'projects' && ['starklab', 'trade', 'gccce'].includes(currentId))) {
+      a.classList.add('active')
+    }
+  })
+}
+
 function updateScrollAnimations() {
   if (reduced) return
   const sections = document.querySelectorAll('.section')
   const vh = window.innerHeight
   const scrollY = window.scrollY
+  const persp = Math.round(vh * 1.15)
+
   sections.forEach(sec => {
     const layoutTop = getLayoutTop(sec)
-    const layoutBottom = layoutTop + sec.offsetHeight
+    const h = sec.offsetHeight || vh
+    const layoutBottom = layoutTop + h
+
     if (layoutBottom <= scrollY + 2) {
-      sec.style.opacity = '0'
       sec.style.visibility = 'hidden'
+      sec.style.opacity = '0'
       sec.style.transform = 'none'
+      sec.style.zIndex = '0'
       return
     }
     if (layoutTop >= scrollY + vh - 2) {
-      sec.style.opacity = '0'
       sec.style.visibility = 'hidden'
+      sec.style.opacity = '0'
       sec.style.transform = 'none'
+      sec.style.zIndex = '0'
       return
     }
+
     sec.style.visibility = 'visible'
-    const center = layoutTop + sec.offsetHeight / 2 - scrollY
-    const dist = Math.abs(center - vh / 2)
-    const maxDist = vh * 0.8
-    const p = Math.max(0, Math.min(1, 1 - dist / maxDist))
-    sec.style.opacity = String(0.25 + 0.75 * p)
-    // 離開時往上移，避免底部因正向 translateY 露出到下一段
-    sec.style.transform = `translateY(${(p - 1) * 32}px) scale(${0.94 + 0.06 * p})`
+    sec.style.opacity = '1'
+
+    const rel = layoutTop - scrollY
+    const progress = -rel / vh
+
+    let angle = 0
+    let originY = '50%'
+    let z = 2
+
+    if (progress >= 0 && progress <= 1.05) {
+      const pivot = Math.max(0, Math.min(h, -rel))
+      originY = pivot + 'px'
+      angle = -Math.min(52, progress * 60)
+      z = 1
+    } else if (progress < 0 && progress > -1.05) {
+      originY = '0px'
+      angle = -Math.min(52, -progress * 60)
+      z = 3
+    }
+
+    sec.style.transformOrigin = 'center ' + originY
+    sec.style.zIndex = String(z)
+    sec.style.transform = `perspective(${persp}px) rotateX(${angle.toFixed(2)}deg)`
   })
 }
 
 let ticking = false
 function onScroll() {
-  if (reduced) return
   if (!ticking) {
     requestAnimationFrame(() => {
-      updateScrollAnimations()
+      updateNavActive()
+      if (!reduced) updateScrollAnimations()
       ticking = false
     })
     ticking = true
@@ -300,15 +370,17 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   }
   setupNav()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+  updateNavActive()
   if (!reduced) {
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
     updateScrollAnimations()
   } else {
     document.querySelectorAll('.section').forEach(s => {
       s.style.opacity = '1'
       s.style.transform = 'none'
       s.style.visibility = 'visible'
+      s.style.zIndex = '1'
     })
   }
 })
