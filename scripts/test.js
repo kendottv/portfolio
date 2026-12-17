@@ -133,4 +133,33 @@ if (fs.existsSync(wfDir)) {
   })
 }
 
+function checkAllowedColors() {
+  const files = [
+    path.join(root, 'src', 'style.css'),
+    path.join(root, 'src', 'main.js')
+  ]
+  const colorRe = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]+\)|0x[0-9a-fA-F]{3,8}\b/g
+  const isAllowed = (raw) => {
+    const s = raw.trim()
+    if (/^#(?:000000|000|ffffff|fff|c6ff00)$/i.test(s)) return true
+    if (/^rgba?\(\s*(?:0\s*,\s*0\s*,\s*0|255\s*,\s*255\s*,\s*255|198\s*,\s*255\s*,\s*0)\s*(?:,\s*[\d.]+\s*)?\)$/i.test(s)) return true
+    if (/^0x(?:0+|f+|c6ff00)$/i.test(s)) return true
+    return false
+  }
+  for (const file of files) {
+    if (!fs.existsSync(file)) continue
+    const text = fs.readFileSync(file, 'utf8')
+    const matches = text.match(colorRe) || []
+    for (const m of matches) {
+      if (!isAllowed(m)) {
+        console.error('不允許的顏色：' + m + ' 於 ' + file)
+        process.exit(1)
+      }
+    }
+  }
+  console.log('顏色檢查通過（僅黑／白／萊姆綠）')
+}
+
+checkAllowedColors()
+
 console.log('所有自動檢查通過')

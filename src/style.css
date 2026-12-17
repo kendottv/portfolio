@@ -1,3 +1,8 @@
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --lime: #C6FF00;
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,8 +11,8 @@
 html {
   scroll-snap-type: y mandatory;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-  background: #f5f5f5;
-  color: #111;
+  background: var(--black);
+  color: var(--white);
   overflow-x: hidden;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -33,7 +38,7 @@ nav {
   align-items: center;
 }
 nav a, #lang-toggle {
-  color: #111;
+  color: var(--white);
   text-decoration: none;
   background: none;
   border: none;
@@ -45,6 +50,12 @@ nav a, #lang-toggle {
   align-items: center;
   padding: 0 0.25rem;
 }
+nav a.active {
+  color: var(--lime);
+}
+#lang-toggle {
+  color: var(--lime);
+}
 .section {
   min-height: 100vh;
   scroll-snap-align: start;
@@ -53,12 +64,14 @@ nav a, #lang-toggle {
   flex-direction: column;
   justify-content: center;
   padding: 4rem 2rem 2rem;
+  background: var(--black);
   will-change: transform, opacity;
-  transform-origin: center top;
+  backface-visibility: hidden;
   overflow: hidden;
+  z-index: 1;
 }
 #hero {
-  background: #f5f5f5;
+  background: var(--black);
 }
 .visual {
   position: absolute;
@@ -71,6 +84,7 @@ nav a, #lang-toggle {
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  z-index: 2;
 }
 .visual canvas, .visual svg {
   width: 100%;
@@ -83,8 +97,9 @@ nav a, #lang-toggle {
   top: 40%;
   font-size: 0.75rem;
   letter-spacing: 0.15em;
-  color: #333;
+  color: rgba(255, 255, 255, 0.6);
   writing-mode: vertical-rl;
+  z-index: 2;
 }
 .hero-title {
   position: absolute;
@@ -95,33 +110,38 @@ nav a, #lang-toggle {
   font-weight: 900;
   line-height: 0.8;
   text-align: center;
-  color: #111;
+  color: var(--white);
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
   width: 100%;
+  z-index: 2;
 }
 .project {
   max-width: 42rem;
   margin: 0 auto;
   width: 100%;
+  position: relative;
+  z-index: 2;
 }
 .section-label {
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #555;
+  color: rgba(255, 255, 255, 0.7);
   margin-bottom: 0.4rem;
 }
 .project h2 {
   font-size: clamp(1.6rem, 4vw, 2.6rem);
   margin-bottom: 1rem;
   overflow-wrap: anywhere;
+  color: var(--white);
 }
 .project p {
   line-height: 1.6;
   margin-bottom: 0.75rem;
   overflow-wrap: anywhere;
+  color: var(--white);
 }
 #gccce {
   padding-top: 3.2rem;
@@ -145,19 +165,65 @@ nav a, #lang-toggle {
   margin-bottom: 0.45rem;
 }
 .placeholder {
-  background: #eee;
-  border: 1px dashed #999;
+  background: transparent;
+  border: 1px dashed var(--white);
   padding: 0.5rem 0.75rem;
-  color: #666;
+  color: var(--white);
   font-style: italic;
+  opacity: 0.85;
 }
 a.external {
-  color: #111;
+  color: var(--lime);
   text-decoration: underline;
+}
+a.external:hover {
+  color: var(--white);
+}
+.status {
+  color: var(--lime);
+  font-weight: 700;
 }
 #end {
   text-align: center;
   font-size: 1.25rem;
+}
+#starklab::before,
+#trade::before,
+#gccce::before,
+#end::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.1;
+}
+#starklab::before {
+  top: 6%;
+  right: 2%;
+  width: 140px;
+  height: 140px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23FFFFFF' stroke-width='1.2'%3E%3Crect x='8' y='12' width='28' height='18'/%3E%3Crect x='12' y='16' width='6' height='6' stroke='%23C6FF00'/%3E%3Crect x='42' y='28' width='32' height='22'/%3E%3Cpath d='M48 36 h8 M48 42 h12'/%3E%3Ccircle cx='72' cy='62' r='12'/%3E%3Cpath d='M68 70 q4 6 8 0' stroke='%23C6FF00'/%3E%3Crect x='18' y='48' width='20' height='14'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+#trade::before {
+  bottom: 6%;
+  left: 2%;
+  width: 180px;
+  height: 110px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' fill='none' stroke='%23FFFFFF' stroke-width='1.2'%3E%3Cpolyline points='10,60 30,35 50,48 70,22 90,40 110,18'/%3E%3Cline x1='30' y1='28' x2='30' y2='42' stroke='%23C6FF00'/%3E%3Cline x1='70' y1='15' x2='70' y2='30'/%3E%3Cline x1='50' y1='40' x2='50' y2='55' stroke='%23C6FF00'/%3E%3Cline x1='0' y1='70' x2='120' y2='70' opacity='0.5'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+#gccce::before {
+  bottom: 8%;
+  right: 3%;
+  width: 140px;
+  height: 140px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23FFFFFF' stroke-width='1'%3E%3Cline x1='15' y1='85' x2='90' y2='85'/%3E%3Cline x1='15' y1='85' x2='15' y2='15'/%3E%3Ccircle cx='35' cy='55' r='2.5' fill='%23C6FF00' stroke='%23C6FF00'/%3E%3Ccircle cx='52' cy='40' r='2'/%3E%3Ccircle cx='68' cy='62' r='2.5' fill='%23FFFFFF'/%3E%3Ccircle cx='78' cy='32' r='2' stroke='%23C6FF00'/%3E%3Ccircle cx='45' cy='70' r='1.8'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+#end::before {
+  bottom: 8%;
+  right: 4%;
+  width: 160px;
+  height: 160px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23FFFFFF' stroke-width='0.6' opacity='0.8'%3E%3Cline x1='20' y1='0' x2='20' y2='100'/%3E%3Cline x1='40' y1='0' x2='40' y2='100'/%3E%3Cline x1='60' y1='0' x2='60' y2='100'/%3E%3Cline x1='80' y1='0' x2='80' y2='100'/%3E%3Cline x1='0' y1='25' x2='100' y2='25'/%3E%3Cline x1='0' y1='50' x2='100' y2='50' stroke='%23C6FF00'/%3E%3Cline x1='0' y1='75' x2='100' y2='75'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 @media (max-width: 480px) {
   nav {
@@ -193,5 +259,29 @@ a.external {
     font-size: 0.85rem;
     line-height: 1.4;
     margin-bottom: 0.35rem;
+  }
+  #starklab::before,
+  #trade::before,
+  #gccce::before,
+  #end::before {
+    width: 90px;
+    height: 90px;
+    opacity: 0.08;
+  }
+  #starklab::before {
+    top: auto;
+    bottom: 8%;
+    right: 2%;
+  }
+  #gccce::before {
+    top: auto;
+    bottom: 12%;
+    right: 1%;
+    width: 80px;
+    height: 80px;
+  }
+  #end::before {
+    bottom: 6%;
+    right: 2%;
   }
 }
