@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KENDO</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f5f5f5'/%3E%3Cpath d='M3 3h10v10H3z' fill='none' stroke='%23111' stroke-width='1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <nav id="nav">
+    <a href="#hero" data-i18n="navHome">首頁</a>
+    <a href="#projects" data-i18n="navProjects">作品</a>
+    <a href="#end" data-i18n="navEnd">結尾</a>
+    <button id="lang-toggle" type="button">EN</button>
+  </nav>
+  <main>
+    <section id="hero" class="section">
+      <div id="visual" class="visual" aria-hidden="true"></div>
+      <p class="scroll-hint">SCROLL TO EXPLORE THE FRAMES</p>
+      <h1 class="hero-title">KENDO</h1>
+    </section>
+    <div id="projects"></div>
+    <section id="end" class="section">
+      <p id="end-text" data-i18n="endText">感謝觀看這些作品。</p>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
